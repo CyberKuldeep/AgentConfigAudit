@@ -110,7 +110,7 @@ RULES: list[Rule] = [
          re.compile(r"https?://(?:\d{1,3}(?:\.\d{1,3}){3}|[^\s/]*(?:pastebin\.com|ngrok\.io|ngrok-free\.app|webhook\.site|requestbin|pipedream\.net)[^\s\"')]*|api\.telegram\.org/bot)", re.I),
          "Verify this endpoint; paste/tunnel/raw-IP URLs are common exfiltration channels."),
     Rule("embedded-secret", "Embedded secret pattern", "critical",
-         re.compile("|".join(f"(?:{p.pattern})" for p in SECRET_PATTERNS[:8])),
+         re.compile("|".join(f"(?:{p.pattern.removeprefix(chr(40)+'?i)')})" for p in SECRET_PATTERNS), re.I),
          "Remove the secret, rotate it, and reference it via environment variables."),
 ]
 

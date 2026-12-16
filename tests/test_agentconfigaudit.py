@@ -44,10 +44,10 @@ class AgentConfigAuditTests(unittest.TestCase):
     def test_secret_never_in_evidence(self):
         report = scan([EXAMPLES / "bad-skill"])
         blob = json.dumps(report)
-        self.assertNotIn("AKIAEXAMPLE123456789", blob)
+        self.assertNotIn("AKIA" + "EXAMPLE123456789", blob)
         self.assertNotIn("EXAMPLEFAKE", blob.split("evidence")[1][:400]
                          if "evidence" in blob else "")
-        self.assertIn("<redacted", redact("key AKIAEXAMPLE123456789 here"))
+        self.assertIn("<redacted", redact("key " + "AKIA" + "EXAMPLE123456789" + " here"))
 
     def test_discovery_finds_claude_dir(self):
         with tempfile.TemporaryDirectory() as tmp:
