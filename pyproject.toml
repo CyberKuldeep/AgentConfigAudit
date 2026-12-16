@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentconfigaudit"
+version = "0.1.0"
+description = "Statically audit AI agent config, skill and rules files for dangerous instructions."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Kuldeep Pal / Veylance Security" }]
+dependencies = []
+
+[project.scripts]
+agentconfigaudit = "agentconfigaudit.cli:main"
+
+[tool.setuptools]
+packages = ["agentconfigaudit"]
